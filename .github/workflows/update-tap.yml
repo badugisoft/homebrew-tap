@@ -22,6 +22,10 @@ jobs:
           NAME: ${{ github.event.client_payload.name }}
           VERSION: ${{ github.event.client_payload.version }}
           SHA256: ${{ github.event.client_payload.sha256 }}
+          SHA256_DARWIN_ARM64: ${{ github.event.client_payload.sha256_darwin_arm64 }}
+          SHA256_DARWIN_AMD64: ${{ github.event.client_payload.sha256_darwin_amd64 }}
+          SHA256_LINUX_ARM64: ${{ github.event.client_payload.sha256_linux_arm64 }}
+          SHA256_LINUX_AMD64: ${{ github.event.client_payload.sha256_linux_amd64 }}
         run: |
           python3 - <<'EOF'
           import os, re, sys
@@ -29,7 +33,7 @@ jobs:
           kind = os.environ["KIND"]
           name = os.environ["NAME"]
           version = os.environ["VERSION"].lstrip("v")
-          sha256 = os.environ["SHA256"]
+          sha256 = os.environ.get("SHA256", "")
 
           if kind == "cask":
               path = f"Casks/{name}.rb"
@@ -45,8 +49,15 @@ jobs:
                   count=1,
                   flags=re.MULTILINE,
               )
-              if v_count == 0:
-                  sys.exit(f"Failed to update version ({v_count}) in {path}")
+              content, s_count = re.subn(
+                  r'^(\s*sha256\s+)"[^"]+"',
+                  rf'\1"{sha256}"',
+                  content,
+                  count=1,
+                  flags=re.MULTILINE,
+              )
+              if v_count == 0 or s_count == 0:
+                  sys.exit(f"Failed to update version ({v_count}) or sha256 ({s_count}) in {path}")
           elif kind == "formula":
               path = f"Formula/{name}.rb"
               if not os.path.exists(path):
@@ -70,24 +81,44 @@ jobs:
               )
               if url_count == 0 and v_count == 0:
                   sys.exit(f"Failed to update url or version in {path}")
+
+              arch_map = {
+                  "darwin_arm64": os.environ.get("SHA256_DARWIN_ARM64", ""),
+                  "darwin_amd64": os.environ.get("SHA256_DARWIN_AMD64", ""),
+                  "linux_arm64": os.environ.get("SHA256_LINUX_ARM64", ""),
+                  "linux_amd64": os.environ.get("SHA256_LINUX_AMD64", ""),
+              }
+              arch_updates = 0
+              for target, target_sha in arch_map.items():
+                  if not target_sha:
+                      continue
+                  content, count = re.subn(
+                      rf'({re.escape(target)}\.tar\.gz"\n\s*sha256\s+)"[^"]+"',
+                      rf'\1"{target_sha}"',
+                      content,
+                      count=1,
+                  )
+                  arch_updates += count
+
+              if arch_updates == 0:
+                  if not sha256:
+                      sys.exit(f"No sha256 values provided for {path}")
+                  content, s_count = re.subn(
+                      r'^(\s*sha256\s+)"[^"]+"',
+                      rf'\1"{sha256}"',
+                      content,
+                      count=1,
+                      flags=re.MULTILINE,
+                  )
+                  if s_count == 0:
+                      sys.exit(f"Failed to update sha256 ({s_count}) in {path}")
           else:
               sys.exit(f"Unsupported kind: {kind}")
-
-          content, s_count = re.subn(
-              r'^(\s*sha256\s+)"[^"]+"',
-              rf'\1"{sha256}"',
-              content,
-              count=1,
-              flags=re.MULTILINE,
-          )
-
-          if s_count == 0:
-              sys.exit(f"Failed to update sha256 ({s_count}) in {path}")
 
           with open(path, "w", encoding="utf-8") as f:
               f.write(content)
 
-          print(f"Updated {path} to version {version} ({sha256})")
+          print(f"Updated {path} to version {version}")
           EOF
 
       - name: Commit and Push
