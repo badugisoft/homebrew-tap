@@ -1,11 +1,11 @@
-# Homebrew Tab
+# Homebrew Tap
 
 Personal Homebrew tap for badugisoft apps and CLI tools.
 
 ## Usage
 
 ```bash
-brew tap badugisoft/tab
+brew tap badugisoft/tap
 ```
 
 ### Casks (macOS Apps)
