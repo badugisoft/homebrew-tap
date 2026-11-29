@@ -18,3 +18,7 @@ brew tap badugisoft/tap
   ```bash
   brew install --cask antigravity-quota
   ```
+- **PopPage**: Lightweight, Swift-based macOS menu bar application for pinning websites in a popover
+  ```bash
+  brew install --cask poppage
+  ```
