@@ -33,24 +33,46 @@ jobs:
 
           if kind == "cask":
               path = f"Casks/{name}.rb"
+              if not os.path.exists(path):
+                  sys.exit(f"File not found: {path}")
+              with open(path, "r", encoding="utf-8") as f:
+                  content = f.read()
+
+              content, v_count = re.subn(
+                  r'^(\s*version\s+)"[^"]+"',
+                  rf'\1"{version}"',
+                  content,
+                  count=1,
+                  flags=re.MULTILINE,
+              )
+              if v_count == 0:
+                  sys.exit(f"Failed to update version ({v_count}) in {path}")
           elif kind == "formula":
               path = f"Formula/{name}.rb"
+              if not os.path.exists(path):
+                  sys.exit(f"File not found: {path}")
+              with open(path, "r", encoding="utf-8") as f:
+                  content = f.read()
+
+              content, url_count = re.subn(
+                  r'^(\s*url\s+"[^"]*?/archive/refs/tags/v?)[^"/]+(\.tar\.gz")',
+                  rf'\g<1>{version}\2',
+                  content,
+                  count=1,
+                  flags=re.MULTILINE,
+              )
+              content, v_count = re.subn(
+                  r'^(\s*version\s+)"[^"]+"',
+                  rf'\1"{version}"',
+                  content,
+                  count=1,
+                  flags=re.MULTILINE,
+              )
+              if url_count == 0 and v_count == 0:
+                  sys.exit(f"Failed to update url or version in {path}")
           else:
               sys.exit(f"Unsupported kind: {kind}")
 
-          if not os.path.exists(path):
-              sys.exit(f"File not found: {path}")
-
-          with open(path, "r", encoding="utf-8") as f:
-              content = f.read()
-
-          content, v_count = re.subn(
-              r'^(\s*version\s+)"[^"]+"',
-              rf'\1"{version}"',
-              content,
-              count=1,
-              flags=re.MULTILINE,
-          )
           content, s_count = re.subn(
               r'^(\s*sha256\s+)"[^"]+"',
               rf'\1"{sha256}"',
@@ -59,8 +81,8 @@ jobs:
               flags=re.MULTILINE,
           )
 
-          if v_count == 0 or s_count == 0:
-              sys.exit(f"Failed to update version ({v_count}) or sha256 ({s_count}) in {path}")
+          if s_count == 0:
+              sys.exit(f"Failed to update sha256 ({s_count}) in {path}")
 
           with open(path, "w", encoding="utf-8") as f:
               f.write(content)

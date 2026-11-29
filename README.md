@@ -22,3 +22,10 @@ brew tap badugisoft/tap
   ```bash
   brew install --cask poppage
   ```
+
+### Formulas (CLI & Server Tools)
+
+- **ipTIME Firmware Checker**: Web UI tool to check ipTIME router firmware versions and cumulative release notes
+  ```bash
+  brew install iptime-fw-checker
+  ```
