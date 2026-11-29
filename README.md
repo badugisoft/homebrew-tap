@@ -14,3 +14,7 @@ brew tap badugisoft/tab
   ```bash
   brew install --cask gtv-remote
   ```
+- **Antigravity Quota**: Lightweight, real-time macOS menu bar quota monitor & WidgetKit widgets for Google Antigravity
+  ```bash
+  brew install --cask antigravity-quota
+  ```
