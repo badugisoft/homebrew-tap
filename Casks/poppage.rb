@@ -1,6 +1,6 @@
 cask "poppage" do
-  version "0.2.0"
-  sha256 "619280ff5100029b8e8bc43d0fa4f2387ff9109055033c9875499de55d2c7b36"
+  version "0.3.0"
+  sha256 "e38e9b3a536ddad9f3f0e7c1e50e671f6c023fb616d87feed591fe8cb15e0865"
 
   url "https://github.com/badugisoft/poppage/releases/download/v#{version}/PopPage-#{version}-macOS.zip"
   name "PopPage"
