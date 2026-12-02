@@ -12,11 +12,13 @@ cask "poppage" do
     strategy :github_latest
   end
 
+  auto_updates true
   depends_on macos: :sonoma
 
   app "PopPage.app"
 
   zap trash: [
+    "~/Library/Caches/com.badugisoft.poppage",
     "~/Library/Preferences/com.badugisoft.poppage.plist",
     "~/Library/Application Support/com.badugisoft.poppage",
   ]
