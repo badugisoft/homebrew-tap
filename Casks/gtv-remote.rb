@@ -12,11 +12,13 @@ cask "gtv-remote" do
     strategy :github_latest
   end
 
+  auto_updates true
   depends_on macos: :sonoma
 
   app "GTV Remote.app"
 
   zap trash: [
+    "~/Library/Caches/com.badugisoft.gtvremote",
     "~/Library/Preferences/com.badugisoft.gtvremote.plist",
     "~/Library/Application Support/com.badugisoft.gtvremote",
   ]
