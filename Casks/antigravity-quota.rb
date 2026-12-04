@@ -12,11 +12,13 @@ cask "antigravity-quota" do
     strategy :github_latest
   end
 
+  auto_updates true
   depends_on macos: :ventura
 
   app "Antigravity Quota.app"
 
   zap trash: [
+    "~/Library/Caches/com.badugisoft.AntigravityQuota",
     "~/Library/Preferences/com.badugisoft.AntigravityQuota.plist",
     "~/Library/Application Support/com.badugisoft.AntigravityQuota",
   ]
