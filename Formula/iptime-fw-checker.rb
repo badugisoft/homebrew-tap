@@ -1,30 +1,30 @@
 class IptimeFwChecker < Formula
   desc "Web UI tool to check ipTIME router firmware versions and release notes"
   homepage "https://github.com/badugisoft/iptime-fw-checker"
-  version "0.2.0"
+  version "0.3.0"
   license "MIT"
 
   on_macos do
     on_arm do
       url "https://github.com/badugisoft/iptime-fw-checker/releases/download/v#{version}/iptime-fw-checker_v#{version}_darwin_arm64.tar.gz"
-      sha256 "e5da4da8f2eb89a74f19e0afd65b2b516522e56d8f043f7eaa373071976aa30c"
+      sha256 "f046b48c2286c4a1363e8fbffbdad7956c77e2c35e2cc12aacb8d06d0d0a4360"
     end
 
     on_intel do
       url "https://github.com/badugisoft/iptime-fw-checker/releases/download/v#{version}/iptime-fw-checker_v#{version}_darwin_amd64.tar.gz"
-      sha256 "da7ecd6797bb4d9b929d432f98bb70b1d483256169bf5cdcef2d8449f9f4421e"
+      sha256 "744c4f7123790c3743b6c8e228c70e6bfc4579c446d48be735bf3730453aa4e7"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/badugisoft/iptime-fw-checker/releases/download/v#{version}/iptime-fw-checker_v#{version}_linux_arm64.tar.gz"
-      sha256 "79789d5079528f9a8fd7155375e8c99f2826a534cbea5c3a32e8a8fa1368e1ea"
+      sha256 "a7fb0e7e498d2ddef2a655cd883b3459c939f8532d3c121f0b8207f84a9ad9b8"
     end
 
     on_intel do
       url "https://github.com/badugisoft/iptime-fw-checker/releases/download/v#{version}/iptime-fw-checker_v#{version}_linux_amd64.tar.gz"
-      sha256 "5fc8f522d8e3a64872f7c32f2a391f64bee75b10133f2c5d89cf5f940c83fd3c"
+      sha256 "931a7a542baa85cc5154ab13a1ea22e5e56cfe3b8ca4a2594e1a37bebfac7f58"
     end
   end
 
