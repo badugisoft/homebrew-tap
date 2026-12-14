@@ -1,6 +1,6 @@
 cask "gtv-remote" do
-  version "1.1.0"
-  sha256 "ed1ea6ceb4bc179d8cfa380aa0fd5c06d6fe3a138e20a390555201779d9ebf6f"
+  version "1.1.1"
+  sha256 "a0f530a6b5dfc1f3a11ffc760dd6df7dcaa1c43580e8413c0919c5a7802b211e"
 
   url "https://github.com/badugisoft/gtv-remote/releases/download/v#{version}/GTV-Remote-v#{version}.zip"
   name "GTV Remote"
