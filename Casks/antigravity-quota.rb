@@ -1,6 +1,6 @@
 cask "antigravity-quota" do
-  version "1.5.1"
-  sha256 "a2884343ce85c9974339c0cd8ba8242966dc0c948361f1426f5471a96eecaa44"
+  version "1.5.2"
+  sha256 "4fb8ef522eb42e77e549990740afa7e097473205c983695ed2b6e09270f9c7a2"
 
   url "https://github.com/badugisoft/antigravity-quota/releases/download/v#{version}/Antigravity-Quota-#{version}.zip"
   name "Antigravity Quota"
